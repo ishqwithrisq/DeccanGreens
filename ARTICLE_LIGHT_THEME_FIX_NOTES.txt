@@ -1,0 +1,18 @@
+DECCAN GREENS – ARTICLE DARK BACKGROUND FIX
+
+Issue:
+Article pages inherited the system/browser dark-mode theme from the global index.css. This caused a dark background with dark green article headings.
+
+Fix:
+- Article pages now activate an article-only light theme while mounted.
+- The article route forces a white page background, light color scheme, and readable Deccan Greens text colors.
+- The article theme class is removed when leaving article routes, so the rest of the website is not changed.
+- Article page content, article images, links and responsive layout are preserved.
+
+Validation:
+- ArticleDetail.jsx JSX syntax check passed.
+- ZIP integrity checked.
+
+Run locally:
+npm install
+npm run dev

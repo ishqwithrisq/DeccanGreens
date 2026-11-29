@@ -1,0 +1,22 @@
+DECCAN GREENS – HOME PAGE UPDATE
+
+1. Contact Our Experts now navigates to /contact.
+2. Removed the redirection arrow links from OUR CAPABILITIES cards.
+3. Removed “Book a Consultation” from the home CTA. “Contact Our Team” now navigates to /contact.
+4. Removed “View All Articles” from the Latest Articles & Insights section.
+5. Every home-page article has a Read More link that opens its own article page at /articles/:slug.
+6. Added four complete article pages with:
+   - Hero image, category, date and reading time
+   - Introductory summary
+   - Structured article sections, paragraphs and practical bullet points
+   - Key takeaway section
+   - Related articles at the bottom linking to the other articles
+   - Responsive desktop, tablet and mobile layouts
+
+RUN LOCALLY
+1. Extract this ZIP.
+2. Open the DeccanGreens_Project folder in VS Code.
+3. Run: npm install
+4. Run: npm run dev
+
+node_modules, .git and dist are intentionally excluded.
