@@ -23,6 +23,7 @@ import {
 import { FaSeedling } from "react-icons/fa";
 
 import "./SolnCunsult.css";
+import { useConsultation } from "../context/ConsultationContext";
 
 const photo = (id, width = 900) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
@@ -31,49 +32,65 @@ const services = [
   {
     title: "Agricultural Consultancy",
     text: "Expert guidance for crop planning, farm management and sustainable agricultural practices.",
+    localImage: "/consultancy/agricultural-consultancy.png",
     image: "photo-1500382017468-9049fed747ef",
+    consultationType: "Farm Development",
     Icon: GiFarmTractor,
   },
   {
     title: "Horticulture Consultancy",
     text: "Practical support for commercial horticulture, plant production and growing systems.",
+    localImage: "/consultancy/horticulture-consultancy.png",
     image: "photo-1464226184884-fa280b87c399",
+    consultationType: "Farm Development",
     Icon: GiFlowerPot,
   },
   {
     title: "Hydroponics & Soilless Farming",
     text: "Guidance on hydroponic systems, growing techniques, setup and crop management.",
+    localImage: "/consultancy/hydroponics-soilless.png",
     image: "photo-1585320806297-9794b3e4eeae",
+    consultationType: "Hydroponics",
     Icon: FiDroplet,
   },
   {
     title: "Protected Cultivation",
     text: "Planning and technical guidance for greenhouse and protected cultivation projects.",
+    localImage: "/consultancy/protected-cultivation.png",
     image: "photo-1470058869958-2a77ade41c02",
+    consultationType: "Farm Development",
     Icon: GiGreenhouse,
   },
   {
     title: "Nursery Development",
     text: "Support for nursery planning, plant propagation and production management.",
+    localImage: "/consultancy/nursery-development.png",
     image: "photo-1416879595882-3373a0480b5b",
+    consultationType: "Other",
     Icon: GiPlantSeed,
   },
   {
     title: "Urban Gardening",
     text: "Solutions for terrace gardens, kitchen gardens, balconies and green spaces.",
+    localImage: "/consultancy/urban-gardening.png",
     image: "photo-1497250681960-ef046c08a56e",
+    consultationType: "Terrace Garden",
     Icon: FiHome,
   },
   {
     title: "Project Planning & Implementation",
     text: "End-to-end assistance with project concepts, planning and practical execution.",
+    localImage: "/consultancy/project-planning.png",
     image: "photo-1492496913980-501348b61469",
+    consultationType: "Other",
     Icon: FiLayers,
   },
   {
     title: "Agri-business Development",
     text: "Technical and strategic guidance for agriculture-based businesses and startups.",
+    localImage: "/consultancy/agri-business.png",
     image: "photo-1464226184884-fa280b87c399",
+    consultationType: "Farm Development",
     Icon: FiBriefcase,
   },
 ];
@@ -166,6 +183,8 @@ function SectionHeading({ eyebrow, title, text }) {
 }
 
 export default function SolutionConsultancy() {
+  const { openConsultation } = useConsultation();
+
   return (
     <main className="sc-page">
 
@@ -207,9 +226,13 @@ export default function SolutionConsultancy() {
               Explore Our Services <FiArrowRight />
             </a>
 
-            <a className="sc-btn sc-btn-outline" href="/contact">
+            <button
+              type="button"
+              className="sc-btn sc-btn-outline"
+              onClick={() => openConsultation({ defaultType: "Other", tileTitle: "General Consultancy" })}
+            >
               Talk to Our Experts <FiArrowUpRight />
-            </a>
+            </button>
           </div>
 
           <div className="sc-trust-points">
@@ -240,9 +263,29 @@ export default function SolutionConsultancy() {
         />
 
         <div className="sc-service-grid">
-          {services.map(({ title, text, image, Icon }) => (
-            <article className="sc-service-card" key={title}>
-              <img src={photo(image, 650)} alt={title} loading="lazy" />
+          {services.map(({ title, text, localImage, image, consultationType, Icon }) => (
+            <article
+              className="sc-service-card sc-service-card-clickable"
+              key={title}
+              role="button"
+              tabIndex={0}
+              onClick={() => openConsultation({ defaultType: consultationType, tileTitle: title })}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  openConsultation({ defaultType: consultationType, tileTitle: title });
+                }
+              }}
+            >
+              <img
+                src={localImage}
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = photo(image, 650);
+                }}
+                alt={title}
+                loading="lazy"
+              />
 
               <div className="sc-service-content">
                 <span className="sc-service-icon">
@@ -252,9 +295,17 @@ export default function SolutionConsultancy() {
                 <h3>{title}</h3>
                 <p>{text}</p>
 
-                <a href="/contact" aria-label={`Enquire about ${title}`}>
+                <button
+                  type="button"
+                  className="sc-service-action-btn"
+                  aria-label={`Book consultation for ${title}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    openConsultation({ defaultType: consultationType, tileTitle: title });
+                  }}
+                >
                   <FiArrowUpRight />
-                </a>
+                </button>
               </div>
             </article>
           ))}
@@ -372,9 +423,13 @@ export default function SolutionConsultancy() {
         </div>
 
         <div className="sc-cta-actions">
-          <a className="sc-btn sc-btn-light" href="/contact">
+          <button
+            type="button"
+            className="sc-btn sc-btn-light"
+            onClick={() => openConsultation({ defaultType: "Other", tileTitle: "General Consultancy" })}
+          >
             Book a Consultation <FiArrowUpRight />
-          </a>
+          </button>
 
           <a className="sc-btn sc-btn-ghost" href="/contact">
             Contact Us <FiArrowRight />

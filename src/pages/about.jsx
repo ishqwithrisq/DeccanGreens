@@ -1,3 +1,4 @@
+import { useConsultation } from "../context/ConsultationContext";
 
 import React from "react";
 import {
@@ -117,6 +118,7 @@ const principles = [
 ];
 
 export default function About() {
+  const { openConsultation } = useConsultation();
   return (
     <main className="deccan-about">
 
@@ -337,9 +339,14 @@ export default function About() {
           <p>Whether you need expert advice, training, quality products or want to collaborate on a project, we are just a message away.</p>
       
           <div className="da-cta-actions">
-            <a className="da-cta-button" href="#enquiry">
+            <button
+              type="button"
+              className="da-cta-button"
+              style={{ border: "none", cursor: "pointer" }}
+              onClick={() => openConsultation({ defaultType: "Other", tileTitle: "General Consultancy" })}
+            >
               Book a Consultation <span>→</span>
-            </a>
+            </button>
       
             <a className="da-cta-outline" href="/#contact" target="_blank" rel="noopener noreferrer">
               Contact Our Team

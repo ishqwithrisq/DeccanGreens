@@ -1,3 +1,4 @@
+import { useConsultation } from "../context/ConsultationContext";
 import React, { useState } from "react";
 import "./contact.css";
 import { FaSeedling } from "react-icons/fa";
@@ -106,6 +107,7 @@ function SectionHeading({ eyebrow, title, description }) {
 }
 
 export default function Contact() {
+  const { openConsultation } = useConsultation();
   const [formData, setFormData] = useState({
     fullName: "",
     mobile: "",
@@ -465,9 +467,14 @@ export default function Contact() {
             to collaborate on a project, we are just a message away.
           </p>
           <div className="dg-cta-actions">
-            <a className="dg-cta-button" href="#enquiry">
+            <button
+              type="button"
+              className="dg-cta-button"
+              style={{ border: "none", cursor: "pointer" }}
+              onClick={() => openConsultation({ defaultType: "Other", tileTitle: "General Consultancy" })}
+            >
               Book a Consultation <FiArrowRight />
-            </a>
+            </button>
             <a
               className="dg-cta-outline"
               href={`https://wa.me/${WHATSAPP_NUMBER}`}

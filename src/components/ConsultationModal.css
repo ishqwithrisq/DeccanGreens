@@ -1,0 +1,186 @@
+.consult-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 28, 18, 0.62);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 9999;
+}
+
+.consult-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 1.75rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+.consult-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: #f1f5f2;
+  color: #163a24;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.consult-modal-close:hover {
+  background: #e2ebe4;
+}
+
+.consult-modal-header h2 {
+  margin: 0 0 0.25rem;
+  color: #122e1d;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.consult-modal-subtitle {
+  margin: 0 0 1.25rem;
+  color: #0f5c31;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.consult-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.consult-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.consult-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.consult-field label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #1e3527;
+}
+
+.consult-field input,
+.consult-field select,
+.consult-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d2ddd5;
+  border-radius: 10px;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #122e1d;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.consult-field input:focus,
+.consult-field select:focus,
+.consult-field textarea:focus {
+  border-color: #0f5c31;
+  box-shadow: 0 0 0 3px rgba(15, 92, 49, 0.12);
+}
+
+.consult-radio-group {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.consult-radio-pill {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px solid #d2ddd5;
+  border-radius: 10px;
+  padding: 0.6rem 0.65rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #1e3527;
+  transition: all 0.2s ease;
+}
+
+.consult-radio-pill.active {
+  border-color: #0f5c31;
+  background: #eef7f1;
+  color: #0f5c31;
+  font-weight: 600;
+}
+
+.consult-radio-pill input {
+  width: auto;
+  margin: 0;
+  accent-color: #0f5c31;
+}
+
+.consult-file-input {
+  padding: 0.5rem !important;
+  background: #f8fbf9 !important;
+}
+
+.consult-photo-hint {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  color: #4f6356;
+}
+
+.consult-error {
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  background: #fdecec;
+  color: #a61b1b;
+  font-size: 0.86rem;
+}
+
+.consult-submit-btn {
+  margin-top: 0.35rem;
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 0.88rem;
+  background: #0f5c31;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.consult-submit-btn:hover {
+  background: #0b4725;
+}
+
+@media (max-width: 560px) {
+  .consult-modal-card {
+    padding: 1.25rem;
+  }
+
+  .consult-grid {
+    grid-template-columns: 1fr;
+  }
+}

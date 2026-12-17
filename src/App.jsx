@@ -14,10 +14,12 @@ import ScrollToHash from "./components/ScrollToHash";
 import PrivacyPolicy from "./pages/privacy";
 import AcademyDetail from "./pages/AcademyDetail";
 import ArticleDetail from "./pages/ArticleDetail";
+import { ConsultationProvider } from "./context/ConsultationContext";
 
 function App() {
   return (
     <BrowserRouter>
+      <ConsultationProvider>
       <ScrollToHash />
 
       <Navbar />
@@ -38,6 +40,7 @@ function App() {
       </Routes>
       <WhatsAppFloat />
       <Footer />
+          </ConsultationProvider>
     </BrowserRouter>
   );
 }

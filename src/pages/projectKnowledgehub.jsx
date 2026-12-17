@@ -1,3 +1,4 @@
+import { useConsultation } from "../context/ConsultationContext";
 import React from "react";
 import { Link } from "react-router-dom";
 import { articles as knowledgeArticles } from "../data/articles";
@@ -294,6 +295,7 @@ function ResourceCard({ item }) {
 }
 
 export default function ProjectKnowledgehub() {
+  const { openConsultation } = useConsultation();
   return (
     <main className="pk-page">
 
@@ -449,10 +451,15 @@ export default function ProjectKnowledgehub() {
         </div>
 
         <div className="pk-cta-actions">
-          <a href="/contact" className="pk-cta-light">
+          <button
+            type="button"
+            className="pk-cta-light"
+            style={{ border: "none", cursor: "pointer" }}
+            onClick={() => openConsultation({ defaultType: "Other", tileTitle: "General Consultancy" })}
+          >
             Book a Consultation
             <FiArrowUpRight aria-hidden="true" />
-          </a>
+          </button>
 
           <a
             href="https://wa.me/919168689163"
